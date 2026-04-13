@@ -64,7 +64,6 @@ const CustomTooltip = ({ active, payload, color }) => {
   return null;
 };
 
-// Responsive hook
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
   useEffect(() => {
@@ -109,26 +108,26 @@ export default function App() {
   const last = [...rows].reverse().find(r => r.set3 !== "");
   const lastProg = last ? getProgression(last.set3) : null;
 
-  const pad = isMobile ? "16px" : "32px";
+  const pad = isMobile ? "14px" : "32px";
 
   return (
     <div style={{ minHeight: "100vh", background: "#0a0a0a", fontFamily: "'DM Mono', 'Courier New', monospace" }}>
 
       {/* Header */}
-      <div style={{ padding: `28px ${pad} 0`, borderBottom: "1px solid #1a1a1a" }}>
+      <div style={{ padding: `24px ${pad} 0`, borderBottom: "1px solid #1a1a1a" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 4 }}>
             <span style={{ fontSize: 10, letterSpacing: "0.2em", color: "#555", textTransform: "uppercase" }}>Weighted</span>
             <h1 style={{ fontSize: isMobile ? 20 : 26, fontWeight: 700, color: "#f0f0f0", margin: 0, letterSpacing: "-0.02em" }}>Progression Log</h1>
           </div>
-          <p style={{ color: "#444", fontSize: 11, margin: "0 0 16px", letterSpacing: "0.04em" }}>Last set reps → weight added next session</p>
+          <p style={{ color: "#444", fontSize: 11, margin: "0 0 14px", letterSpacing: "0.04em" }}>Last set reps → weight added next session</p>
 
           {/* Legend */}
-          <div style={{ display: "flex", gap: isMobile ? 10 : 16, marginBottom: 16, padding: "8px 12px", background: "#111", borderRadius: 8, border: "1px solid #1e1e1e", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: isMobile ? 8 : 16, marginBottom: 14, padding: "8px 12px", background: "#111", borderRadius: 8, border: "1px solid #1e1e1e", flexWrap: "wrap" }}>
             {PROGRESSION.map(p => (
-              <div key={p.minReps} style={{ display: "flex", alignItems: "center", gap: 5 }}>
+              <div key={p.minReps} style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 <span style={{ fontSize: 10, color: "#777" }}>{p.minReps}r</span>
-                <span style={{ color: "#2a2a2a", fontSize: 10 }}>→</span>
+                <span style={{ color: "#333", fontSize: 10 }}>→</span>
                 <span style={{ fontSize: 10, color: color.accent, fontWeight: 600 }}>{p.label}</span>
               </div>
             ))}
@@ -170,7 +169,7 @@ export default function App() {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: `20px ${pad}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: `18px ${pad}` }}>
 
         {/* ── LOG VIEW ── */}
         {view === "log" && (
@@ -192,49 +191,50 @@ export default function App() {
                 // ── MOBILE CARD ──
                 if (isMobile) {
                   return (
-                    <div key={row.id} style={{ background: "#111", borderRadius: 10, border: `1px solid ${isGood ? color.accent + "33" : "#1a1a1a"}`, padding: "14px", position: "relative" }}>
-                      {/* Delete button */}
-                      <button onClick={() => deleteRow(row.id)} style={{ position: "absolute", top: 10, right: 10, background: "none", border: "none", color: "#333", cursor: "pointer", fontSize: 18, padding: 2, fontFamily: "inherit" }}
-                        onTouchStart={e => e.target.style.color = "#ef4444"}
-                        onTouchEnd={e => e.target.style.color = "#333"}
-                      >×</button>
+                    <div key={row.id} style={{ background: "#111", borderRadius: 10, border: `1px solid ${isGood ? color.accent + "33" : "#1a1a1a"}`, padding: "12px", position: "relative" }}>
 
-                      {/* Row 1: Date + Weight */}
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
-                        <div>
-                          <div style={mobileLabel}>Date</div>
-                          <input type="date" value={row.date} onChange={e => updateRow(row.id, "date", e.target.value)} style={{ ...inputStyle, fontSize: 13 }} />
-                        </div>
-                        <div>
-                          <div style={mobileLabel}>Weight (kg)</div>
-                          <input type="number" placeholder="e.g. 10" value={row.weight} onChange={e => updateRow(row.id, "weight", e.target.value)} style={{ ...inputStyle, fontSize: 13 }} />
-                        </div>
+                      {/* Delete */}
+                      <button onClick={() => deleteRow(row.id)}
+                        style={{ position: "absolute", top: 8, right: 8, background: "none", border: "none", color: "#444", cursor: "pointer", fontSize: 18, padding: "2px 6px", fontFamily: "inherit", lineHeight: 1 }}>×</button>
+
+                      {/* Date — full width */}
+                      <div style={{ marginBottom: 8 }}>
+                        <div style={mobileLabel}>Date</div>
+                        <input type="date" value={row.date} onChange={e => updateRow(row.id, "date", e.target.value)}
+                          style={{ ...inputStyle, fontSize: 14, width: "100%", minWidth: 0 }} />
                       </div>
 
-                      {/* Row 2: Set 1, Set 2, Set 3 */}
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 8 }}>
+                      {/* Weight — full width */}
+                      <div style={{ marginBottom: 8 }}>
+                        <div style={mobileLabel}>Weight (kg)</div>
+                        <input type="number" placeholder="e.g. 10" value={row.weight} onChange={e => updateRow(row.id, "weight", e.target.value)}
+                          style={{ ...inputStyle, fontSize: 14, width: "100%", minWidth: 0 }} />
+                      </div>
+
+                      {/* Sets — 3 equal columns */}
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6, marginBottom: 8 }}>
                         {["set1", "set2", "set3"].map((s, i) => (
                           <div key={s}>
                             <div style={mobileLabel}>Set {i + 1}</div>
                             <input type="number" placeholder="reps" value={row[s]} onChange={e => updateRow(row.id, s, e.target.value)}
-                              style={{ ...inputStyle, fontSize: 13, borderColor: s === "set3" && prog ? color.accent + "55" : "#1e1e1e" }} />
+                              style={{ ...inputStyle, fontSize: 14, minWidth: 0, borderColor: s === "set3" && prog ? color.accent + "55" : "#1e1e1e" }} />
                           </div>
                         ))}
                       </div>
 
-                      {/* Row 3: Next session + Notes */}
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                        <div>
-                          <div style={mobileLabel}>Next Session</div>
-                          <div style={{ padding: "8px 10px", background: isGood ? color.glow : "#0d0d0d", borderRadius: 6, border: `1px solid ${isGood ? color.accent + "44" : "#1e1e1e"}`, fontSize: 13, fontWeight: 700, color: prog ? (prog.add > 0 ? color.accent : "#666") : "#333" }}>
-                            {prog ? (prog.add > 0 ? (row.weight !== "" ? `${(parseFloat(row.weight) + prog.add).toFixed(2).replace(/\.?0+$/, "")} kg` : prog.label) : prog.label) : "—"}
-                          </div>
+                      {/* Next session — full width */}
+                      <div style={{ marginBottom: 8 }}>
+                        <div style={mobileLabel}>Next Session</div>
+                        <div style={{ padding: "9px 10px", background: isGood ? color.glow : "#0d0d0d", borderRadius: 6, border: `1px solid ${isGood ? color.accent + "44" : "#1e1e1e"}`, fontSize: 14, fontWeight: 700, color: prog ? (prog.add > 0 ? color.accent : "#555") : "#333" }}>
+                          {prog ? (prog.add > 0 ? (row.weight !== "" ? `${(parseFloat(row.weight) + prog.add).toFixed(2).replace(/\.?0+$/, "")} kg` : prog.label) : prog.label) : "—"}
                         </div>
-                        <div>
-                          <div style={mobileLabel}>Notes</div>
-                          <input type="text" placeholder="felt strong..." value={row.notes} onChange={e => updateRow(row.id, "notes", e.target.value)}
-                            style={{ ...inputStyle, fontSize: 13, color: "#777", fontStyle: row.notes ? "normal" : "italic" }} />
-                        </div>
+                      </div>
+
+                      {/* Notes — full width */}
+                      <div>
+                        <div style={mobileLabel}>Notes</div>
+                        <input type="text" placeholder="felt strong..." value={row.notes} onChange={e => updateRow(row.id, "notes", e.target.value)}
+                          style={{ ...inputStyle, fontSize: 14, width: "100%", minWidth: 0, color: "#777", fontStyle: row.notes ? "normal" : "italic" }} />
                       </div>
                     </div>
                   );
@@ -268,7 +268,7 @@ export default function App() {
               })}
             </div>
 
-            <button onClick={addRow} style={{ marginTop: 12, padding: "12px 20px", background: "transparent", border: `1px dashed ${color.accent}55`, color: color.accent, borderRadius: 8, cursor: "pointer", fontSize: 12, fontFamily: "inherit", letterSpacing: "0.1em", width: "100%", transition: "all 0.15s" }}
+            <button onClick={addRow} style={{ marginTop: 12, padding: "13px 20px", background: "transparent", border: `1px dashed ${color.accent}55`, color: color.accent, borderRadius: 8, cursor: "pointer", fontSize: 12, fontFamily: "inherit", letterSpacing: "0.1em", width: "100%", transition: "all 0.15s" }}
               onMouseEnter={e => { e.target.style.background = color.glow; e.target.style.borderColor = color.accent; }}
               onMouseLeave={e => { e.target.style.background = "transparent"; e.target.style.borderColor = color.accent + "55"; }}
             >+ ADD SESSION</button>
@@ -284,7 +284,6 @@ export default function App() {
               </div>
             ) : (
               <>
-                {/* Stats */}
                 <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", gap: 10, marginBottom: 20 }}>
                   {[
                     { label: "Sessions", value: chartData.length },
@@ -299,7 +298,6 @@ export default function App() {
                   ))}
                 </div>
 
-                {/* Chart */}
                 <div style={{ background: "#111", borderRadius: 12, border: "1px solid #1a1a1a", padding: "20px 12px 12px" }}>
                   <div style={{ fontSize: 10, color: "#444", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 16, paddingLeft: 6 }}>
                     {activeTab} — Weight Over Time
@@ -319,7 +317,6 @@ export default function App() {
                   </ResponsiveContainer>
                 </div>
 
-                {/* Session history */}
                 <div style={{ marginTop: 14, background: "#111", borderRadius: 12, border: "1px solid #1a1a1a", padding: "16px" }}>
                   <div style={{ fontSize: 10, color: "#444", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 12 }}>Session History</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -350,7 +347,7 @@ export default function App() {
             <div style={{ width: 7, height: 7, borderRadius: "50%", background: color.accent, boxShadow: `0 0 8px ${color.accent}`, flexShrink: 0, marginTop: 4 }} />
             <div>
               <div style={{ fontSize: 9, color: "#555", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 4 }}>Last logged · {last.date}</div>
-              <div style={{ fontSize: isMobile ? 11 : 12, color: "#ccc", lineHeight: 1.6 }}>
+              <div style={{ fontSize: isMobile ? 11 : 12, color: "#ccc", lineHeight: 1.7 }}>
                 {activeTab} · <span style={{ color: "#888" }}>{last.weight} kg</span> · Sets: {last.set1}, {last.set2}, <span style={{ color: color.accent, fontWeight: 700 }}>{last.set3}</span>
                 <span style={{ marginLeft: 8, color: color.accent, fontWeight: 700 }}>
                   → {lastProg.label} next
@@ -371,12 +368,13 @@ const inputStyle = {
   border: "1px solid #1e1e1e",
   borderRadius: 6,
   color: "#ccc",
-  padding: "7px 8px",
+  padding: "8px 10px",
   fontSize: 12,
   fontFamily: "'DM Mono', 'Courier New', monospace",
   width: "100%",
   boxSizing: "border-box",
   outline: "none",
+  minWidth: 0,
 };
 
 const mobileLabel = {
