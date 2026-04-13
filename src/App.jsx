@@ -195,7 +195,7 @@ export default function App() {
 
                       {/* Delete */}
                       <button onClick={() => deleteRow(row.id)}
-                        style={{ position: "absolute", top: 8, right: 8, background: "none", border: "none", color: "#444", cursor: "pointer", fontSize: 18, padding: "2px 6px", fontFamily: "inherit", lineHeight: 1 }}>×</button>
+                        style={{ position: "absolute", top: 8, right: 0, background: "none", border: "none", color: "#444", cursor: "pointer", fontSize: 18, padding: "2px 6px", fontFamily: "inherit", lineHeight: 1 }}>×</button>
 
                       {/* Date — full width */}
                       <div style={{ marginBottom: 8 }}>
